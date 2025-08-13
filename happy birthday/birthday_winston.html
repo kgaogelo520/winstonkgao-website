@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Winston 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff99cc;
+      animation: glow 1.5s infinite alternate;
+      margin-top: 20px;
+    }
+
+    p {
+      color: white;
+      font-size: 1.5em;
+      margin-top: 10px;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .heart {
+      width: 100px;
+      height: 90px;
+      background: red;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: beat 1s infinite;
+      margin: 20px;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 100px;
+      height: 90px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before { top: -50px; left: 0; }
+    .heart::after { left: 50px; top: 0; }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1) rotate(-45deg); }
+      50% { transform: scale(1.2) rotate(-45deg); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff66cc; }
+      to { text-shadow: 0 0 20px #ff99cc, 0 0 30px #ffccff; }
+    }
+
+    img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+      box-shadow: 0 0 15px #fff;
+      margin-bottom: 10px;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      font-size: 2em;
+      animation: floatUp 6s infinite ease-in;
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -150px; opacity: 0; }
+      50% { opacity: 1; }
+      100% { bottom: 100vh; opacity: 0; }
+    }
+
+    .balloon:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .balloon:nth-child(2) { left: 30%; animation-delay: 2s; }
+    .balloon:nth-child(3) { left: 50%; animation-delay: 4s; }
+    .balloon:nth-child(4) { left: 70%; animation-delay: 1s; }
+    .balloon:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Picture of Winston -->
+  <img src="image/WhatsApp Image 2025-08-01 at 13.19.03_371f430c.jpg" alt="Winston's Birthday Photo">
+
+  <h1>🎉 Happy Birthday Winston 🎉</h1>
+  <div class="heart"></div>
+  <p>Wishing you a day full of magic, joy, cuddles, and lots of cake. 🧁❤<br>
+  You are appreciated, celebrated, and so loved. 💖</p>
+
+  <!-- Balloons -->
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎈</div>
+
+</body>
+</html>
