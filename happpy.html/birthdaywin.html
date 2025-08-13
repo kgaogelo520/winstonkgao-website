@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Winston 💌</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floral Side Designs */
+        .side-design {
+            position: fixed;
+            width: 150px;
+            height: 100vh;
+            top: 0;
+            z-index: 1;
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.7;
+        }
+
+        .left-design {
+            left: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 500"><path d="M30,50 Q50,30 70,50 T90,90 Q70,110 50,90 T30,130 Q50,150 70,130 T90,170 Q70,190 50,170 T30,210 Q50,230 70,210 T90,250 Q70,270 50,250 T30,290 Q50,310 70,290 T90,330 Q70,350 50,330 T30,370 Q50,390 70,370 T90,410 Q70,430 50,410 T30,450" fill="none" stroke="%23e63946" stroke-width="2"/><circle cx="20" cy="50" r="5" fill="%23e63946"/><circle cx="80" cy="90" r="5" fill="%23e63946"/><circle cx="20" cy="130" r="5" fill="%23e63946"/><circle cx="80" cy="170" r="5" fill="%23e63946"/><circle cx="20" cy="210" r="5" fill="%23e63946"/><circle cx="80" cy="250" r="5" fill="%23e63946"/><circle cx="20" cy="290" r="5" fill="%23e63946"/><circle cx="80" cy="330" r="5" fill="%23e63946"/><circle cx="20" cy="370" r="5" fill="%23e63946"/><circle cx="80" cy="410" r="5" fill="%23e63946"/><circle cx="20" cy="450" r="5" fill="%23e63946"/></svg>');
+            background-position: left center;
+        }
+
+        .right-design {
+            right: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 500"><path d="M70,50 Q50,30 30,50 T10,90 Q30,110 50,90 T70,130 Q50,150 30,130 T10,170 Q30,190 50,170 T70,210 Q50,230 30,210 T10,250 Q30,270 50,250 T70,290 Q50,310 30,290 T10,330 Q30,350 50,330 T70,370 Q50,390 30,370 T10,410 Q30,430 50,410 T70,450" fill="none" stroke="%23e63946" stroke-width="2"/><circle cx="80" cy="50" r="5" fill="%23e63946"/><circle cx="20" cy="90" r="5" fill="%23e63946"/><circle cx="80" cy="130" r="5" fill="%23e63946"/><circle cx="20" cy="170" r="5" fill="%23e63946"/><circle cx="80" cy="210" r="5" fill="%23e63946"/><circle cx="20" cy="250" r="5" fill="%23e63946"/><circle cx="80" cy="290" r="5" fill="%23e63946"/><circle cx="20" cy="330" r="5" fill="%23e63946"/><circle cx="80" cy="370" r="5" fill="%23e63946"/><circle cx="20" cy="410" r="5" fill="%23e63946"/><circle cx="80" cy="450" r="5" fill="%23e63946"/></svg>');
+            background-position: right center;
+        }
+
+        .scene {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            perspective: 1000px;
+            z-index: 2;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+
+        .envelope-front, .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #e63946;
+            border-radius: 5px;
+            backface-visibility: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .envelope-front {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: rotateY(0deg);
+            z-index: 2;
+        }
+
+        .envelope-back {
+            background: #f1faee;
+            transform: rotateY(180deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #a8dadc;
+            border-radius: 5px 5px 0 0;
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 -5px 10px rgba(0,0,0,0.1);
+        }
+
+        .open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .open .envelope {
+            transform: rotateY(180deg);
+        }
+
+        .letter {
+            width: 90%;
+            height: 90%;
+            background: #f1faee;
+            padding: 20px;
+            border-radius: 3px;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #e63946;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #e63946;
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .cake {
+            position: absolute;
+            width: 200px;
+            height: 150px;
+            bottom: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+            z-index: 4;
+        }
+
+        .open ~ .cake {
+            opacity: 1;
+            bottom: -150px;
+        }
+
+        .cake-top {
+            position: absolute;
+            width: 200px;
+            height: 50px;
+            background: #f8edeb;
+            border-radius: 10px 10px 0 0;
+            top: 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .cake-middle {
+            position: absolute;
+            width: 220px;
+            height: 60px;
+            background: #fae1dd;
+            border-radius: 10px;
+            top: 40px;
+            left: -10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .cake-bottom {
+            position: absolute;
+            width: 240px;
+            height: 40px;
+            background: #d8e2dc;
+            border-radius: 0 0 10px 10px;
+            top: 90px;
+            left: -20px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ffd166, #f4a261);
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .flame {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, #ffef00, #ff9a00 60%, transparent 80%);
+            border-radius: 50% 50% 20% 20%;
+            top: -65px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(1px);
+            animation: flicker 3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #e63946;
+            opacity: 0;
+            animation: float-up 4s linear infinite;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 80px;
+            background: #f8edeb;
+            border: 2px dashed #e63946;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Dancing Script', cursive;
+            color: #e63946;
+            transform: rotate(15deg);
+        }
+
+        .floral-corner {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30,50 Q50,30 70,50 T90,90 Q70,70 50,90 T30,70 Q50,50 30,30" fill="none" stroke="%23e63946" stroke-width="1.5"/><circle cx="30" cy="50" r="3" fill="%23e63946"/><circle cx="70" cy="50" r="3" fill="%23e63946"/><circle cx="50" cy="90" r="3" fill="%23e63946"/></svg>');
+            background-repeat: no-repeat;
+            z-index: 3;
+        }
+
+        .corner-1 {
+            top: 10px;
+            left: 10px;
+        }
+
+        .corner-2 {
+            bottom: 10px;
+            right: 10px;
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="side-design left-design"></div>
+    <div class="side-design right-design"></div>
+    
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="scene">
+        <div class="envelope" id="envelope">
+            <div class="envelope-front">
+                <div class="stamp">Love</div>
+                <h1>To Winston</h1>
+                <p>Click to open</p>
+                <div class="floral-corner corner-1"></div>
+                <div class="floral-corner corner-2"></div>
+            </div>
+            <div class="envelope-back">
+                <div class="letter">
+                    <h1>Happy Birthday Winston!</h1>
+                    <p>Happy Birthday ❤ We live in a world where some things can’t be said out loud, but in my heart, your name is written everywhere. You are my secret, my comfort, my thrill, and my forever.”</p>
+                    <p></p>
+                    <p>.</p>
+                    <p>.</p>
+                    <div class="signature">Love, Kgaugelo</div>
+                </div>
+            </div>
+            <div class="envelope-flap"></div>
+        </div>
+        <div class="cake">
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create hearts
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(heart);
+                }, i * 300);
+            }
+        }
+
+        // Open envelope
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            
+            const scene = document.querySelector('.scene');
+            scene.addEventListener('click', function() {
+                this.classList.toggle('open');
+                
+                if (this.classList.contains('open')) {
+                    createHearts();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
